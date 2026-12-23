@@ -1,6 +1,6 @@
 const tab = new URLSearchParams(location.search).get("tab") === "history" ? "history" : "library";
 document.getElementById(tab === "history" ? "tabHistory" : "tabLibrary").classList.add("active");
-document.title = (tab === "history" ? "History" : "My Library") + " - Comic FF";
+document.title = (tab === "history" ? "History" : "My Library") + " - Zero Manga";
 
 const list = document.getElementById("myList");
 const clearBtn = document.getElementById("clearBtn");

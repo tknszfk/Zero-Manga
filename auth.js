@@ -38,20 +38,29 @@
             userDoc(auth.currentUser.uid).set({ [k]: v }, { merge: true }).catch(() => {});
     };
 
-    async function syncDown(user) {
-        const snap = await userDoc(user.uid).get();
-        const cloud = snap.exists ? snap.data() : {};
-        const library = [...new Set([...Store.read("library"), ...(cloud.library || [])])];
-        const byId = new Map();
-        [...(cloud.history || []), ...Store.read("history")].forEach(h => {
-            const old = byId.get(h.id);
-            if (!old || h.t > old.t) byId.set(h.id, h);
-        });
-        const history = [...byId.values()].sort((a, b) => b.t - a.t).slice(0, 30);
-        Store.write("library", library);
-        Store.write("history", history);
-        if (typeof render === "function" && location.pathname.endsWith("my.html")) render();
-    }
+   async function syncDown(user) {
+    const snap = await userDoc(user.uid).get();
+    const cloud = snap.exists ? snap.data() : {};
+    const owner = localStorage.getItem("zm_owner");
+    const local = k => owner && owner !== user.uid ? [] : Store.read(k);
+
+    // ครั้งแรก: รวมข้อมูลตอนยังไม่ล็อกอิน / ครั้งต่อไป: ยึดคลังจากคลาวด์
+    const library = owner
+        ? (cloud.library ?? local("library"))
+        : [...new Set([...local("library"), ...(cloud.library || [])])];
+
+    const byId = new Map();
+    [...(cloud.history || []), ...local("history")].forEach(h => {
+        const old = byId.get(h.id);
+        if (!old || h.t > old.t) byId.set(h.id, h);
+    });
+    const history = [...byId.values()].sort((a, b) => b.t - a.t).slice(0, 30);
+
+    localStorage.setItem("zm_owner", user.uid);
+    Store.write("library", library);
+    Store.write("history", history);
+    if (typeof render === "function" && location.pathname.endsWith("my.html")) render();
+}
 
     function paint(user) {
         const b = btn(); if (!b) return;

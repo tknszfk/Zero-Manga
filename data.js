@@ -109,7 +109,6 @@ const COMICS = {
       "Comedy",
       "Drama",
       "Fantasy",
-      "Manhwa",
       "School Life"
     ],
     "rating": 9.6,
@@ -153,8 +152,211 @@ const COMICS = {
     "rating": "-",
     "status": "-",
     "type": "-",
-    "chapters": {}
-  }
+    "chapters": {
+      "1":[
+        "https://comicgo.to/api/v1/media/chapter-page/01a29917-dd46-722d-8211-c485b83b5ef4/0?v=30777189f85eb416",
+        "https://cdn.comicgo.to/chapters/01a29917-dd46-722d-8211-c485b83b5ef4/002-29c688813827b1fa.webp",
+        "https://cdn.comicgo.to/chapters/01a29917-dd46-722d-8211-c485b83b5ef4/003-c54420ef65e1740b.webp",
+        "https://cdn.comicgo.to/chapters/01a29917-dd46-722d-8211-c485b83b5ef4/004-283050f29a6a4f8b.webp",
+        "https://cdn.comicgo.to/chapters/01a29917-dd46-722d-8211-c485b83b5ef4/005-4fb75a382c48fab3.webp",
+        "https://cdn.comicgo.to/chapters/01a29917-dd46-722d-8211-c485b83b5ef4/006-7812e29c4a23433a.webp",
+        "https://cdn.comicgo.to/chapters/01a29917-dd46-722d-8211-c485b83b5ef4/007-d163bdc7c30bc596.webp",
+        "https://cdn.comicgo.to/chapters/01a29917-dd46-722d-8211-c485b83b5ef4/008-8777620967515a8e.webp",
+        "https://cdn.comicgo.to/chapters/01a29917-dd46-722d-8211-c485b83b5ef4/009-c1735cd6ab3d2920.webp",
+        "https://cdn.comicgo.to/chapters/01a29917-dd46-722d-8211-c485b83b5ef4/010-5cd94a44e6635a24.webp",
+        "https://cdn.comicgo.to/chapters/01a29917-dd46-722d-8211-c485b83b5ef4/011-c47af5f950186234.webp",
+        "https://cdn.comicgo.to/chapters/01a29917-dd46-722d-8211-c485b83b5ef4/012-68173a9a146f2a3c.webp",
+        "https://cdn.comicgo.to/chapters/01a29917-dd46-722d-8211-c485b83b5ef4/013-b84424cab21f1411.webp",
+        "https://cdn.comicgo.to/chapters/01a29917-dd46-722d-8211-c485b83b5ef4/014-ec6145e73d2a7f61.webp",
+        "https://cdn.comicgo.to/chapters/01a29917-dd46-722d-8211-c485b83b5ef4/015-1affb93bf6ce153e.webp",
+        "https://cdn.comicgo.to/chapters/01a29917-dd46-722d-8211-c485b83b5ef4/016-95708e3e270947f8.webp",
+        "https://cdn.comicgo.to/chapters/01a29917-dd46-722d-8211-c485b83b5ef4/017-a48cbd5f296eea14.webp",
+        "https://cdn.comicgo.to/chapters/01a29917-dd46-722d-8211-c485b83b5ef4/018-4ab2f322b46e52b6.webp",
+        "https://cdn.comicgo.to/chapters/01a29917-dd46-722d-8211-c485b83b5ef4/019-8da32772f1180752.webp",
+        "https://comicgo.to/api/v1/media/chapter-page/01a29917-dd46-722d-8211-c485b83b5ef4/19?v=e44637960096173e",
+      ]
+    }
+  },
+    "Myst Might Mayhem ลับลางลวง": {
+    "id": "Myst Might Mayhem ลับลางลวง",
+    "name": "Myst Might Mayhem ลับลางลวง",
+    "cover": "https://mangablackcat.com/storage/1386/conversions/01M3FAHNKEXP3HVBZ7VDERYXNN-large.webp",
+    "synopsis": "เรื่องย่อ",
+    "genres": ["Action", "Revenger","Murim"],
+    "rating": "10",
+    "status": "Ongoing",
+    "type": "Manhwa",
+    "chapters": {
+      "1": [
+        "https://comicgo.to/api/v1/media/chapter-page/01a26953-d173-7410-9136-e5356c9219f9/0?v=d775c9b445d79be0",
+        "https://cdn.comicgo.to/chapters/01a26953-d173-7410-9136-e5356c9219f9/002-82c3775592f60b8b.webp",
+        "https://cdn.comicgo.to/chapters/01a26953-d173-7410-9136-e5356c9219f9/003-f12a46d73d77aa75.webp",
+        "https://cdn.comicgo.to/chapters/01a26953-d173-7410-9136-e5356c9219f9/004-4b2856da92d75846.webp",
+        "https://cdn.comicgo.to/chapters/01a26953-d173-7410-9136-e5356c9219f9/005-8ad2b2657703aa9e.webp",
+        "https://cdn.comicgo.to/chapters/01a26953-d173-7410-9136-e5356c9219f9/006-e721f7c1e0290075.webp",
+        "https://cdn.comicgo.to/chapters/01a26953-d173-7410-9136-e5356c9219f9/007-567aa5a649cba355.webp",
+        "https://cdn.comicgo.to/chapters/01a26953-d173-7410-9136-e5356c9219f9/008-caf4236a1930bdc6.webp",
+        "https://cdn.comicgo.to/chapters/01a26953-d173-7410-9136-e5356c9219f9/009-ccee141c16419775.webp",
+        "https://cdn.comicgo.to/chapters/01a26953-d173-7410-9136-e5356c9219f9/010-9668c2086e1d9d52.webp",
+        "https://cdn.comicgo.to/chapters/01a26953-d173-7410-9136-e5356c9219f9/011-663c73d1434ea817.webp",
+        "https://cdn.comicgo.to/chapters/01a26953-d173-7410-9136-e5356c9219f9/012-6f56ebc454ad52fb.webp",
+        "https://cdn.comicgo.to/chapters/01a26953-d173-7410-9136-e5356c9219f9/013-271e88cb5388222b.webp",
+        "https://cdn.comicgo.to/chapters/01a26953-d173-7410-9136-e5356c9219f9/014-b97fd3640ad538ad.webp",
+        "https://cdn.comicgo.to/chapters/01a26953-d173-7410-9136-e5356c9219f9/015-0a28b91a30f789bf.webp",
+        "https://cdn.comicgo.to/chapters/01a26953-d173-7410-9136-e5356c9219f9/016-ff7ed8a5d0c4b61c.webp",
+        "https://cdn.comicgo.to/chapters/01a26953-d173-7410-9136-e5356c9219f9/017-7a76248c604fbce0.webp",
+        "https://cdn.comicgo.to/chapters/01a26953-d173-7410-9136-e5356c9219f9/018-f3c53f600b0009a4.webp",
+
+      ]
+    }
+  },
+  "The Heavenly Demon Wrecks the Tower":{
+    "id":"The Heavenly Demon Wrecks the Tower",
+    "name":"The Heavenly Demon Wrecks the Tower",
+    "cover":"https://cdn.comicgo.to/covers/01a270b8-3a1b-712f-8feb-99a449717090/955bdbde-sm.avif",
+    "synopsis":"เรื่องย่อ",
+    "genners":["Action",
+      "Fantasy", 
+      "Martial Arts"],
+    "rating": "10",
+    "status": "Ongoing",
+    "type": "Manhwa",
+    "chapters":{
+      "1":[
+        "https://comicgo.to/api/v1/media/chapter-page/01a27137-d342-7a91-b16c-9a0ecc5530fc/0?v=ce550622480d848c",
+        "https://cdn.comicgo.to/chapters/01a27137-d342-7a91-b16c-9a0ecc5530fc/002-d33c3c7e4d2e97ff.webp",
+        "https://cdn.comicgo.to/chapters/01a27137-d342-7a91-b16c-9a0ecc5530fc/003-01960f08fbdd257f.webp",
+        "https://cdn.comicgo.to/chapters/01a27137-d342-7a91-b16c-9a0ecc5530fc/004-d300b704e68c7ba1.webp",
+        "https://cdn.comicgo.to/chapters/01a27137-d342-7a91-b16c-9a0ecc5530fc/005-084956c6c0666c90.webp",
+        "https://cdn.comicgo.to/chapters/01a27137-d342-7a91-b16c-9a0ecc5530fc/006-2715bf4fddab6def.webp",
+        "https://cdn.comicgo.to/chapters/01a27137-d342-7a91-b16c-9a0ecc5530fc/007-eed995f3717efffb.webp",
+        "https://cdn.comicgo.to/chapters/01a27137-d342-7a91-b16c-9a0ecc5530fc/008-f4ab96a8fb8df65f.webp",
+        "https://cdn.comicgo.to/chapters/01a27137-d342-7a91-b16c-9a0ecc5530fc/009-9e02c60fb1c469d4.webp",
+        "https://cdn.comicgo.to/chapters/01a27137-d342-7a91-b16c-9a0ecc5530fc/010-f324348d1b8d0e74.webp",
+        "https://cdn.comicgo.to/chapters/01a27137-d342-7a91-b16c-9a0ecc5530fc/011-6bd69744934587ce.webp",
+        "https://cdn.comicgo.to/chapters/01a27137-d342-7a91-b16c-9a0ecc5530fc/012-1d442e84d7b83434.webp",
+        "https://cdn.comicgo.to/chapters/01a27137-d342-7a91-b16c-9a0ecc5530fc/013-cdddd6856e25146b.webp",
+        "https://cdn.comicgo.to/chapters/01a27137-d342-7a91-b16c-9a0ecc5530fc/014-58cb964ab04b549e.webp",
+        "https://cdn.comicgo.to/chapters/01a27137-d342-7a91-b16c-9a0ecc5530fc/015-e11bbd8583e0c422.webp",
+        "https://cdn.comicgo.to/chapters/01a27137-d342-7a91-b16c-9a0ecc5530fc/016-3308020c255b173b.webp",
+        "https://cdn.comicgo.to/chapters/01a27137-d342-7a91-b16c-9a0ecc5530fc/017-fe1c4a0375c719b5.webp",
+        "https://cdn.comicgo.to/chapters/01a27137-d342-7a91-b16c-9a0ecc5530fc/018-346c579ca8f1c2c3.webp",
+        "https://cdn.comicgo.to/chapters/01a27137-d342-7a91-b16c-9a0ecc5530fc/019-e0ad9db82634c9ab.webp",
+        "https://cdn.comicgo.to/chapters/01a27137-d342-7a91-b16c-9a0ecc5530fc/020-927a4704ce4f80dc.webp",
+        "https://cdn.comicgo.to/chapters/01a27137-d342-7a91-b16c-9a0ecc5530fc/021-5f4eae0a69187e1d.webp",
+        "https://cdn.comicgo.to/chapters/01a27137-d342-7a91-b16c-9a0ecc5530fc/022-c2d63dee0b65081c.webp",
+        "https://cdn.comicgo.to/chapters/01a27137-d342-7a91-b16c-9a0ecc5530fc/023-f3ef3168310c7d08.webp",
+        "https://cdn.comicgo.to/chapters/01a27137-d342-7a91-b16c-9a0ecc5530fc/024-17436683bf154b77.webp",
+        "https://cdn.comicgo.to/chapters/01a27137-d342-7a91-b16c-9a0ecc5530fc/025-ca9eb6b0e254c3d6.webp",
+        "https://cdn.comicgo.to/chapters/01a27137-d342-7a91-b16c-9a0ecc5530fc/026-e5ce5ee87b6f1104.webp",
+        "https://cdn.comicgo.to/chapters/01a27137-d342-7a91-b16c-9a0ecc5530fc/027-8d148212e5140717.webp",
+        "https://cdn.comicgo.to/chapters/01a27137-d342-7a91-b16c-9a0ecc5530fc/028-e0fa08aaca91951d.webp",
+        "https://cdn.comicgo.to/chapters/01a27137-d342-7a91-b16c-9a0ecc5530fc/029-5d82b5c5d77a3454.webp",
+        "https://cdn.comicgo.to/chapters/01a27137-d342-7a91-b16c-9a0ecc5530fc/030-fac2c39e330aa42d.webp",
+        "https://cdn.comicgo.to/chapters/01a27137-d342-7a91-b16c-9a0ecc5530fc/031-9d08ed85741e5ba9.webp",
+        "https://cdn.comicgo.to/chapters/01a27137-d342-7a91-b16c-9a0ecc5530fc/032-891f383a610f7438.webp",
+        "https://cdn.comicgo.to/chapters/01a27137-d342-7a91-b16c-9a0ecc5530fc/033-ed4e8e7ff7e0bb09.webp",
+        "https://cdn.comicgo.to/chapters/01a27137-d342-7a91-b16c-9a0ecc5530fc/034-b55d17a9205bd991.webp",
+        "https://comicgo.to/api/v1/media/chapter-page/01a27137-d342-7a91-b16c-9a0ecc5530fc/34?v=77b5931c59777bfc",
+      ]
+    }
+  },
+    "SPY x FAMILY": {
+    "id": "SPY x FAMILY",
+    "name": "SPY x FAMILY",
+    "cover": "https://cdn.comicgo.to/covers/01a26867-f88b-7342-8f36-5c69ee7a4a7b/a0d98337-sm.avif",
+    "synopsis": "เรื่องย่อ",
+    "genres": ["Action", "Comedy"],
+    "rating": "9",
+    "status": "Ongoing",
+    "type": "Manga",
+    "chapters": {
+    }
+  },
+    "เหนือฟ้าใต้หล้าข้าคือผู้พิชิต": {
+    "id": "เหนือฟ้าใต้หล้าข้าคือผู้พิชิต",
+    "name": "เหนือฟ้าใต้หล้าข้าคือผู้พิชิต",
+    "cover": "https://cdn.comicgo.to/covers/01a26878-c727-7466-b7dc-f710dd4eda6b/f948a50b-sm.avif",
+    "synopsis": "เรื่องย่อ",
+    "genres": ["Action", "Murim"],
+    "rating": "-",
+    "status": "Ongoing",
+    "type": "Manhwa",
+    "chapters": { 
+    }
+  },
+    "Baek XX": {
+    "id": "Baek XX",
+    "name": "Baek XX",
+    "cover": "https://cdn.comicgo.to/covers/01a2686c-b7b9-7da5-8ff0-62ab658e6bec/b3050e20-sm.avif",
+    "synopsis": "เรื่องย่อ",
+    "genres": ["Action"],
+    "rating": "-",
+    "status": "Ongoing",
+    "type": "Manhwa",
+    "chapters": {
+    }
+  },
+    "หยุดนะจอมมาร ฮีโร่ล้อมไว้หมดแล้ว": {
+    "id": "หยุดนะจอมมาร ฮีโร่ล้อมไว้หมดแล้ว",
+    "name": "หยุดนะจอมมาร ฮีโร่ล้อมไว้หมดแล้ว",
+    "cover": "https://cdn.comicgo.to/covers/01a27147-a32c-7d37-b7c0-9314b0cb94be/868b8f95-sm.avif",
+    "synopsis": "เรื่องย่อ",
+    "genres": ["Action", "Comedy"],
+    "rating": "-",
+    "status": "Ongoing",
+    "type": "Manhwa",
+    "chapters": {
+    }
+  },
+    "The Return of the Disaster-Class Hero":{
+    "id": "The Return of the Disaster-Class Hero",
+    "name": "The Return of the Disaster-Class Hero",
+    "cover": "https://cdn.comicgo.to/covers/01a2686c-7b40-7410-9e8d-15c90ea989f4/a53db5eb-sm.avif",
+    "synopsis": "เรื่องย่อ",
+    "genres": ["Action", "Comedy"],
+    "rating": "-",
+    "status": "Ongoing",
+    "type": "Manhwa",
+    "chapters": {
+    }
+  },
+    "Sha-MONEY-ism": {
+    "id": "Sha-MONEY-ism",
+    "name": "Sha-MONEY-ism",
+    "cover": "https://cdn.comicgo.to/covers/01a29603-232d-74b8-a133-d5fd575dc8f5/34f29402-sm.avif",
+    "synopsis": "เรื่องย่อ",
+    "genres": ["Action"],
+    "rating": "-",
+    "status": "Ongoing",
+    "type": "Manhwa",
+    "chapters": {
+    }
+  },
+    "ฉันแต่งงานกับมังกรที่ฉันฆ่า": {
+    "id": "ฉันแต่งงานกับมังกรที่ฉันฆ่า",
+    "name": "ฉันแต่งงานกับมังกรที่ฉันฆ่า",
+    "cover": "https://cdn.comicgo.to/covers/01a26863-c1e1-74c4-a57d-087f13f23317/2214ddeb-sm.avif",
+    "synopsis": "เรื่องย่อ",
+    "genres": ["Action", "Comedy"],
+    "rating": "-",
+    "status": "Ongoing",
+    "type": "Manga",
+    "chapters": {
+    }
+  },
+      "หวนคืนสู่ฮวาซาน": {
+    "id": "หวนคืนสู่ฮวาซาน",
+    "name": "หวนคืนสู่ฮวาซาน",
+    "cover": "https://cdn.comicgo.to/covers/01a26868-c23c-7210-ad7d-84869db2c126/350f8fe5-sm.avif",
+    "synopsis": "เรื่องย่อ",
+    "genres": ["Action", "Comedy"],
+    "rating": "-",
+    "status": "Ongoing",
+    "type": "Manga",
+    "chapters": {
+    }
+  },
 };
 const POPULAR_IDS = ["TheDivineDemonsGrandAscension","TheMadDogoftheDukesEstate"];
 

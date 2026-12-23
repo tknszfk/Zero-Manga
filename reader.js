@@ -23,8 +23,8 @@ if (!comic) {
     const idx = nums.indexOf(chapter);
     const pages = comic.chapters[chapter];
 
-    document.title = `${comic.name} ตอนที่ ${chapter} - Comic FF`;
-    addHistory(comic.id, chapter);
+    document.title = `${comic.name} ตอนที่ ${chapter} - Zero Manga`;
+    if (chapter != null) addHistory(comic.id, chapter);
     titleEl.textContent = `${comic.name} - ตอนที่ ${chapter}`;
 
     if (pages && pages.length) {
@@ -39,7 +39,7 @@ if (!comic) {
             container.appendChild(img);
         });
     } else {
-        container.innerHTML = "<p style='text-align:center'>❌ ยังไม่มีภาพในตอนนี้</p>";
+        container.innerHTML = "<p style='text-align:center'>❌ รออัพเดท</p>";
     }
 
     selects.forEach(sel => {

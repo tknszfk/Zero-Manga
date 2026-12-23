@@ -21,20 +21,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // [ไอคอน, ชื่อ, ลิงก์ (null = ยังไม่เปิดใช้)]
     const main = [
-        ["🏠", "Home", "index.html"],
-        ["🔭", "Explore", "all.html"],
-        ["📡", "Post", null],
-        ["✨", "AI Project", null],
+        ["🏠", "หน้าแรก", "index.html"],
+        ["🔭", "สำรวจ", "all.html"],
+        ["📡", "โพสต์", null],
     ];
-    const mySpace = [["👤", "Profile", "profile.html"], ["🔖", "My Library", "my.html?tab=library"], ["📥", "Inbox", null], ["🕘", "History", "my.html?tab=history"]];
+    const mySpace = [["👤", "โปรไฟล์", "profile.html"], ["🔖", "คลังของฉัน", "my.html?tab=library"], ["📥", "กล่องข้อความ", null], ["🕘", "ประวัติการอ่าน", "my.html?tab=history"]];
     const tab = new URLSearchParams(location.search).get("tab") || "library";
 
     const mainHTML = main.map(([ic, label, href]) => href
-        ? `<a class="side-item${(label === "Home" && isHome) || (label === "Explore" && page === "all.html") ? " active" : ""}" href="${href}"><span>${ic}</span>${label}</a>`
+        ? `<a class="side-item${(label === "หน้าแรก" && isHome) || (label === "สำรวจ" && page === "all.html") ? " active" : ""}" href="${href}"><span>${ic}</span>${label}</a>`
         : `<span class="side-item disabled" aria-disabled="true" title="เร็ว ๆ นี้"><span>${ic}</span>${label}</span>`
     ).join("");
     const spaceHTML = mySpace.map(([ic, label, href]) => href
-        ? `<a class="side-item${(page === "my.html" && href.endsWith(tab)) || (page === "profile.html" && label === "Profile") ? " active" : ""}" href="${href}"><span>${ic}</span>${label}</a>`
+        ? `<a class="side-item${(page === "my.html" && href.endsWith(tab)) || (page === "profile.html" && label === "โปรไฟล์") ? " active" : ""}" href="${href}"><span>${ic}</span>${label}</a>`
         : `<span class="side-item disabled" aria-disabled="true" title="เร็ว ๆ นี้"><span>${ic}</span>${label}</span>`
     ).join("");
 
@@ -45,8 +44,8 @@ document.addEventListener("DOMContentLoaded", () => {
         <a class="logo" href="index.html"><img src="logo.png" alt="" class="logo-img" height="32" style="height:32px;width:auto"> Zero-Manga</a>
         ${mainHTML}
         <hr class="side-divider">
-        <button class="google-btn" id="googleSignIn" type="button">${google} Sign in with Google</button>
-        <p class="side-label">MY SPACE</p>
+        <button class="google-btn" id="googleSignIn" type="button">${google} เข้าสู่ระบบด้วย Google</button>
+        <p class="side-label">พื้นที่ของฉัน</p>
         ${spaceHTML}
       </aside>
       <div class="side-backdrop" id="sideBackdrop"></div>`);
@@ -63,6 +62,35 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("sideBackdrop").addEventListener("click", () => document.body.classList.remove("side-open"));
     document.addEventListener("keydown", e => { if (e.key === "Escape") document.body.classList.remove("side-open"); });
 
+});
+
+// ===== ช่องค้นหาสำหรับหน้าที่ยังไม่มี (หน้าแรกใช้ของเดิมใน script.js) =====
+document.addEventListener("DOMContentLoaded", () => {
+    const right = document.querySelector("header .header-right");
+    if (!right || document.getElementById("searchInput") || typeof COMIC_LIST === "undefined") return;
+
+    const wrap = document.createElement("div");
+    wrap.className = "search-box";
+    wrap.innerHTML = `<input type="text" id="searchInput" placeholder="ค้นหาการ์ตูน..." autocomplete="off">
+        <div id="search-suggestions"></div>`;
+    right.insertBefore(wrap, document.getElementById("toggleMode"));
+
+    const input = wrap.querySelector("input");
+    const box = wrap.querySelector("#search-suggestions");
+    const close = () => { box.style.display = "none"; };
+
+    input.addEventListener("input", () => {
+        const q = input.value.toLowerCase().trim();
+        if (!q) return close();
+        const matches = COMIC_LIST.filter(c => c.name.toLowerCase().includes(q));
+        box.innerHTML = matches.length
+            ? matches.map(c => `<a class="suggestion-item" href="detail.html?title=${encodeURIComponent(c.id)}">
+                  <img src="${esc(c.cover)}" alt="" referrerpolicy="no-referrer"><span>${esc(c.name)}</span></a>`).join("")
+            : `<div class="no-result">ไม่พบการ์ตูนที่ค้นหา</div>`;
+        box.style.display = "block";
+    });
+    input.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+    document.addEventListener("click", e => { if (!e.target.closest(".search-box")) close(); });
 });
 
 // ===== ที่เก็บข้อมูลในเครื่อง (My Library / History) =====

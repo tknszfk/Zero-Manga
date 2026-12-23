@@ -76,7 +76,7 @@
                 <div class="c-item">${avatar(c.photo, c.name)}
                   <div class="c-body">
                     <div class="c-meta"><strong>${esc(c.name)}</strong><span>${ago(c.ms)}</span>
-                      ${user && user.uid === c.uid ? `<button type="button" class="c-del" data-id="${c.id}">ลบ</button>` : ""}</div>
+                      ${user && user.uid === c.uid ? `<button type="button" class="c-del" data-id="${esc(c.id)}">ลบ</button>` : ""}</div>
                     <p>${esc(c.text)}</p>
                   </div></div>`).join("")
                 : `<p class="empty-note">ยังไม่มีความคิดเห็น มาเป็นคนแรกได้เลย</p>`;

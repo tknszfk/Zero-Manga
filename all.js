@@ -7,7 +7,7 @@ document.getElementById("genreChips").innerHTML =
     genres.map(g => `<a href="all.html?genre=${encodeURIComponent(g)}" class="${g === genre ? "active" : ""}">${esc(g)}</a>`).join("");
 
 document.getElementById("allTitle").textContent = `${genre || "มังงะทั้งหมด"} (${shown.length})`;
-document.title = `${genre || "มังงะทั้งหมด"} - Comic FF`;
+document.title = `${genre || "มังงะทั้งหมด"} - Zero Manga`;
 
 document.getElementById("allList").innerHTML = shown.map(c => `
     <a class="card-link" href="detail.html?title=${encodeURIComponent(c.id)}"><div class="card">
