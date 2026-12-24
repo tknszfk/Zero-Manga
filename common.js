@@ -22,8 +22,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // ไอคอนจากไฟล์ PNG (พื้นโปร่งใส) สีจะตามสีตัวหนังสือ
     const pngIcon = file => `<i style="display:inline-block;width:18px;height:18px;vertical-align:middle;background:currentColor;-webkit-mask:url(${file}) center/contain no-repeat;mask:url(${file}) center/contain no-repeat"></i>`;
 
-    // [ไอคอน, ชื่อ, ลิงก์ (null = ยังไม่เปิดใช้)]
-    const main = [
+      const main = [
         [pngIcon("home.png"), "หน้าแรก", "index.html"],
         [pngIcon("eye.icon.png"), "สำรวจ", "all.html"],
         [pngIcon("world.png"), "โพสต์", "post.html"],
@@ -98,7 +97,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // ===== ช่องทางติดต่อ (ท้ายทุกหน้า) — แก้ชื่อและลิงก์ของคุณตรงนี้ =====
 const CONTACTS = [
-    ["อีเมล", "thanakornns49@gmail.com"],
+    ["อีเมล", "mailto:you@example.com"],
     ["Facebook", "https://facebook.com/yourpage"],
     ["Discord", "https://discord.gg/yourinvite"],
 ];
@@ -107,6 +106,40 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!footer) return;
     footer.insertAdjacentHTML("afterbegin", `<p>ติดต่อเรา / ลงโฆษณา: ${CONTACTS.map(([name, url]) =>
         `<a href="${url}" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;margin:0 8px">${name}</a>`).join("")}</p>`);
+});
+
+// ===== กรอบโฆษณาสองข้างทุกหน้า ยกเว้นหน้าอ่าน =====
+document.addEventListener("DOMContentLoaded", () => {
+    // หน้าอ่านไม่ใส่ / หน้าหลักมีกรอบอยู่ใน index.html แล้ว
+    if (document.querySelector(".reader-main, .with-ads")) return;
+
+    // ครอบเนื้อหาทั้งหมดระหว่าง header กับ footer ให้อยู่คอลัมน์กลาง
+    const parts = [...document.body.children].filter(el =>
+        !el.matches("header, footer, script, style, .sidebar, .side-backdrop"));
+    if (!parts.length) return;
+    const content = document.createElement("main");
+    parts[0].before(content);
+    content.append(...parts);
+
+    const wrap = document.createElement("div");
+    wrap.className = "with-ads";
+    content.before(wrap);
+    const ad = () => `<aside class="ad-slot" aria-label="โฆษณา">พื้นที่โฆษณา</aside>`;
+    wrap.append(content);
+    wrap.insertAdjacentHTML("afterbegin", ad());
+    wrap.insertAdjacentHTML("beforeend", ad());
+
+    document.head.insertAdjacentHTML("beforeend", `<style>
+        .with-ads { display: grid; grid-template-columns: minmax(0, 1100px); justify-content: center; gap: 24px; padding: 0 16px; }
+        .with-ads > :not(.ad-slot) { min-width: 0; margin-left: 0; margin-right: 0; max-width: none; }
+        .with-ads .card-container { margin: 0; max-width: none; }
+        .ad-slot { display: none; }
+        @media (min-width: 1500px) {
+            .with-ads { grid-template-columns: 160px minmax(0, 1100px) 160px; }
+            .ad-slot { display: flex; align-self: start; margin-top: 24px; height: 600px; align-items: center; justify-content: center;
+                border: 2px dashed rgba(128,128,128,.5); border-radius: 12px; opacity: .7; }
+        }
+    </style>`);
 });
 
 // ===== ที่เก็บข้อมูลในเครื่อง (My Library / History) =====
