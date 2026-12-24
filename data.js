@@ -1,3 +1,10 @@
+// สร้างรายการภาพของตอนจากโฟลเดอร์ images/<id>/<ตอน>/001.webp
+// ตัวอย่างใน "chapters":  "1": pages("MyComic", 1, 20)
+function pages(id, chapter, count, ext = "webp") {
+    return Array.from({ length: count }, (_, i) =>
+        `images/${id}/${chapter}/${String(i + 1).padStart(3, "0")}.${ext}`);
+}
+
 // ข้อมูลมังงะ (แหล่งเดียว) — เพิ่มเรื่อง/ตอนใหม่ที่ไฟล์นี้ที่เดียว
 const COMICS = {
   "TheDivineDemonsGrandAscension": {

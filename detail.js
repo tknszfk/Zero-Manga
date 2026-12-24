@@ -15,7 +15,10 @@ if (!comic) {
     document.getElementById("comicStatus").textContent = comic.status;
     document.getElementById("comicType").textContent = comic.type;
     document.getElementById("comicGenres").innerHTML =
-        comic.genres.map(g => `<span class="genre-tag">${esc(g)}</span>`).join(" ");
+        (comic.genres || []).filter(Boolean)
+        .map(g => g === "Revenger" ? "Revenge" : g)
+        .map(g => `<a class="genre-tag" style="text-decoration:none;color:#fff;cursor:pointer" href="all.html?genre=${encodeURIComponent(g)}">${esc(g)}</a>`)
+        .join(" ");
 
     const nums = chapterNumbers(comic);
     const readFirst = document.getElementById("readFirst");
@@ -44,7 +47,8 @@ if (comic) {
     libBtn.className = "read-btn secondary";
     const paint = () => {
         const on = inLibrary(comic.id);
-        libBtn.textContent = on ? "✅ อยู่ในคลังแล้ว" : "🔖 เพิ่มลงคลัง";
+        libBtn.innerHTML = on ? "✅ อยู่ในคลังแล้ว"
+            : `<i style="display:inline-block;width:18px;height:18px;vertical-align:middle;margin-right:6px;background:currentColor;-webkit-mask:url(bookmark.png) center/contain no-repeat;mask:url(bookmark.png) center/contain no-repeat"></i>เพิ่มลงคลัง`;
         libBtn.classList.toggle("on", on);
     };
     paint();

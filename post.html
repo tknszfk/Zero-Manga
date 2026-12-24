@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>try{if(localStorage.getItem("theme")==="light")document.documentElement.classList.add("light-mode")}catch(e){}</script>
+    <link rel="icon" href="favicon.png">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+    <title>Zero-Manga - โพสต์พูดคุย</title>
+    <style>
+        .board { max-width: 720px; margin: 24px auto; padding: 0 16px; }
+        .post { border: 1px solid rgba(128,128,128,.3); border-radius: 12px; padding: 16px; margin-top: 16px; overflow-wrap: anywhere; }
+        .comment { border-top: 1px solid rgba(128,128,128,.2); padding: 8px 0; }
+        .who { display: flex; gap: 8px; align-items: center; }
+        .who img { width: 32px; height: 32px; border-radius: 50%; }
+        .who small { opacity: .65; }
+        .body { white-space: pre-wrap; margin: 8px 0; }
+        .board textarea { box-sizing: border-box; width: 100%; padding: 10px; border-radius: 8px; border: 1px solid rgba(128,128,128,.4); background: transparent; color: inherit; font: inherit; resize: vertical; }
+        .board button { font: inherit; cursor: pointer; border: 0; border-radius: 20px; padding: 6px 16px; background: #ff3b3b; color: #fff; }
+        .board button.quiet { background: transparent; color: inherit; opacity: .7; text-decoration: underline; padding: 4px 0; }
+        .pic { display: block; max-width: min(100%, 512px); max-height: min(512px, 60vh); width: auto; height: auto; border-radius: 8px; margin: 8px auto; }
+        .comment .pic { max-width: min(100%, 320px); max-height: min(320px, 40vh); margin: 8px 0; }
+        .comments, .panel .form { margin-top: 8px; }
+        .body a { color: #ff6b6b; }
+        .attach { display: inline-block; position: relative; cursor: pointer; vertical-align: middle; }
+        .attach input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+        .attach .icon { display: block; width: 28px; height: 28px; background: currentColor; pointer-events: none;
+            -webkit-mask: url("image-icon.png") center / contain no-repeat; mask: url("image-icon.png") center / contain no-repeat; }
+        .attach:focus-within { outline: 2px solid #ff3b3b; outline-offset: 3px; }
+        .box { position: relative; margin-bottom: 10px; }
+        .box textarea { display: block; }
+        .box:has(.tools) textarea { padding-bottom: 46px; }
+        .tools { position: absolute; left: 10px; right: 10px; bottom: 10px; display: flex; gap: 8px; align-items: center; pointer-events: none; }
+        .tools .attach { pointer-events: auto; }
+        .fname { opacity: .7; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+        .who .quiet { margin-left: auto; }
+    </style>
+</head>
+<body>
+    <header>
+        <a class="logo" href="index.html"><img src="logo.png" alt="" height="32" style="height:32px;width:auto"> Zero-Manga</a>
+        <nav>
+            <a href="index.html">หน้าแรก</a>
+            <a href="all.html">มังงะทั้งหมด</a>
+            <a href="my.html?tab=library">คลังของฉัน</a>
+        </nav>
+        <div class="header-right">
+            <button id="toggleMode" class="mode-btn" type="button">☀️ โหมดกลางวัน</button>
+        </div>
+    </header>
+
+    <main class="board">
+        <h2>โพสต์พูดคุย</h2>
+        <div id="postForm"></div>
+        <p id="status">กำลังโหลด...</p>
+        <div id="postList"></div>
+    </main>
+
+    <script src="data.js"></script>
+    <script src="common.js"></script>
+    <script src="post.js"></script>
+</body>
+</html>

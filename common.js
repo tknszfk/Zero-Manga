@@ -4,7 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const btn = document.getElementById("toggleMode");
     if (!btn) return;
     const label = () => {
-        btn.textContent = root.classList.contains("light-mode") ? "🌙 โหมดกลางคืน" : "☀️ โหมดกลางวัน";
+        btn.innerHTML = `<img src="night-day-icon.png" alt="" style="width:18px;height:18px;vertical-align:middle;margin-right:6px">${root.classList.contains("light-mode") ? "โหมดกลางคืน" : "โหมดกลางวัน"}`;
     };
     label();
     btn.addEventListener("click", () => {
@@ -19,17 +19,20 @@ document.addEventListener("DOMContentLoaded", () => {
     const page = location.pathname.split("/").pop() || "index.html";
     const isHome = page === "index.html" && !location.hash;
 
+    // ไอคอนจากไฟล์ PNG (พื้นโปร่งใส) สีจะตามสีตัวหนังสือ
+    const pngIcon = file => `<i style="display:inline-block;width:18px;height:18px;vertical-align:middle;background:currentColor;-webkit-mask:url(${file}) center/contain no-repeat;mask:url(${file}) center/contain no-repeat"></i>`;
+
     // [ไอคอน, ชื่อ, ลิงก์ (null = ยังไม่เปิดใช้)]
     const main = [
-        ["🏠", "หน้าแรก", "index.html"],
-        ["🔭", "สำรวจ", "all.html"],
-        ["📡", "โพสต์", null],
+        [pngIcon("home.png"), "หน้าแรก", "index.html"],
+        [pngIcon("eye.icon.png"), "สำรวจ", "all.html"],
+        [pngIcon("world.png"), "โพสต์", "post.html"],
     ];
-    const mySpace = [["👤", "โปรไฟล์", "profile.html"], ["🔖", "คลังของฉัน", "my.html?tab=library"], ["📥", "กล่องข้อความ", null], ["🕘", "ประวัติการอ่าน", "my.html?tab=history"]];
+    const mySpace = [[pngIcon("user.png"), "โปรไฟล์", "profile.html"], [pngIcon("bookmark.png"), "คลังของฉัน", "my.html?tab=library"], [pngIcon("telegram.png"), "กล่องข้อความ", null], [pngIcon("time-forward.png"), "ประวัติการอ่าน", "my.html?tab=history"]];
     const tab = new URLSearchParams(location.search).get("tab") || "library";
 
     const mainHTML = main.map(([ic, label, href]) => href
-        ? `<a class="side-item${(label === "หน้าแรก" && isHome) || (label === "สำรวจ" && page === "all.html") ? " active" : ""}" href="${href}"><span>${ic}</span>${label}</a>`
+        ? `<a class="side-item${(label === "หน้าแรก" && isHome) || (label === "สำรวจ" && page === "all.html") || href === page && page === "post.html" ? " active" : ""}" href="${href}"><span>${ic}</span>${label}</a>`
         : `<span class="side-item disabled" aria-disabled="true" title="เร็ว ๆ นี้"><span>${ic}</span>${label}</span>`
     ).join("");
     const spaceHTML = mySpace.map(([ic, label, href]) => href
@@ -91,6 +94,19 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     input.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
     document.addEventListener("click", e => { if (!e.target.closest(".search-box")) close(); });
+});
+
+// ===== ช่องทางติดต่อ (ท้ายทุกหน้า) — แก้ชื่อและลิงก์ของคุณตรงนี้ =====
+const CONTACTS = [
+    ["อีเมล", "thanakornns49@gmail.com"],
+    ["Facebook", "https://facebook.com/yourpage"],
+    ["Discord", "https://discord.gg/yourinvite"],
+];
+document.addEventListener("DOMContentLoaded", () => {
+    const footer = document.querySelector("footer");
+    if (!footer) return;
+    footer.insertAdjacentHTML("afterbegin", `<p>ติดต่อเรา / ลงโฆษณา: ${CONTACTS.map(([name, url]) =>
+        `<a href="${url}" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;margin:0 8px">${name}</a>`).join("")}</p>`);
 });
 
 // ===== ที่เก็บข้อมูลในเครื่อง (My Library / History) =====
